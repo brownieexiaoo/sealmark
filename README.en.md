@@ -47,9 +47,9 @@ Download prebuilt packages from [GitHub Releases](https://github.com/brownieexia
 
 ### Firefox / Zen (`.xpi` persistent install & data-preserving upgrades)
 
-1. Download `sealmark-firefox-v*.xpi` from [GitHub Releases](https://github.com/brownieexiaoo/sealmark/releases) (or run `pnpm package` locally).
-2. In a build that allows unsigned `.xpi` packages (such as Zen, Firefox Developer Edition, or Nightly with `xpinstall.signatures.required` set to `false` in `about:config`), open `about:addons`, click the gear icon, choose **Install Add-on From File...**, and select the `.xpi` file.
-3. **Data-preserving upgrades:** SealMark pins its extension ID (`sealmark@local.extension`) in the manifest. To upgrade without losing encrypted data in `storage.local`, install the new `.xpi` directly over the existing version via **Install Add-on From File...** — **do not uninstall the old version first**. Exporting an encrypted JSON backup beforehand is recommended.
+1. Download the Mozilla AMO-signed `sealmark-firefox-v*.xpi` from [GitHub Releases](https://github.com/brownieexiaoo/sealmark/releases).
+2. Open `about:addons`, click the gear icon, choose **Install Add-on From File...** (or drag the `.xpi` onto the page), and confirm installation — works directly on standard Firefox Release and Zen Browser without changing `about:config`.
+3. **Data-preserving upgrades:** SealMark pins its extension ID (`sealmark@brownieexiaoo.github.io`) in the manifest. To upgrade without losing encrypted data in `storage.local`, install the new `.xpi` directly over the existing version via **Install Add-on From File...** — **do not uninstall the old version first**. Exporting an encrypted JSON backup beforehand is recommended.
 
 ### Firefox / Zen (temporary load for development)
 

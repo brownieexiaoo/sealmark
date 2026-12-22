@@ -47,9 +47,9 @@ SealMark 是一款面向 Chrome 与 Firefox / Zen 的本地加密私密收藏夹
 
 ### Firefox / Zen（`.xpi` 持久安装与保留数据升级）
 
-1. 从 [GitHub Releases](https://github.com/brownieexiaoo/sealmark/releases) 下载 `sealmark-firefox-v*.xpi`（或本地运行 `pnpm package` 生成）。
-2. 在支持安装未签名 `.xpi` 的版本（如 Zen、Firefox Developer Edition / Nightly，且在 `about:config` 中将 `xpinstall.signatures.required` 设为 `false`）中，打开 `about:addons`，点击右上角齿轮图标选择「从文件安装附加组件」，选中 `.xpi` 文件。
-3. **保留数据升级**：SealMark 在 Manifest 中固定了扩展 ID（`sealmark@local.extension`）。升级到新版本时，直接通过「从文件安装附加组件」覆盖安装新版 `.xpi` 即可保留 `storage.local` 中的已有加密数据，**切勿先卸载旧版本**。升级前建议先导出一份加密 JSON 备份。
+1. 从 [GitHub Releases](https://github.com/brownieexiaoo/sealmark/releases) 下载经 Mozilla AMO 签名的 `sealmark-firefox-v*.xpi`。
+2. 打开 `about:addons`，点击右上角齿轮图标选择「从文件安装附加组件」（或直接将 `.xpi` 拖进页面），确认安装即可在 Firefox 正式版与 Zen 稳定版中永久使用。
+3. **保留数据升级**：SealMark 在 Manifest 中固定了扩展 ID（`sealmark@brownieexiaoo.github.io`）。升级到新版本时，直接通过「从文件安装附加组件」覆盖安装新版 `.xpi` 即可保留 `storage.local` 中的已有加密数据，**切勿先卸载旧版本**。升级前建议先导出一份加密 JSON 备份。
 
 ### Firefox / Zen（临时加载，适合开发调试）
 

@@ -29,6 +29,28 @@ jobs:
           fi
       - run: pnpm check
       - run: pnpm package
+      - name: Sign Firefox XPI on Mozilla AMO
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then
+            echo "Missing AMO_JWT_ISSUER or AMO_JWT_SECRET repository secrets." >&2
+            exit 1
+          fi
+          mkdir -p dist/signed
+          npx --yes web-ext sign \
+            --source-dir=dist/firefox \
+            --artifacts-dir=dist/signed \
+            --channel=unlisted \
+            --approval-timeout=600000
+          signed_xpi="$(find dist/signed -maxdepth 1 -name '*.xpi' | head -n 1)"
+          if [ -z "$signed_xpi" ]; then
+            echo "Signed XPI artifact not found in dist/signed." >&2
+            exit 1
+          fi
+          version="$(node -p "require('./package.json').version")"
+          mv "$signed_xpi" "dist/sealmark-firefox-v${version}.xpi"
       - name: Verify archives
         run: |
           unzip -t dist/sealmark-chrome-v*.zip

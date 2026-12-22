@@ -36,7 +36,7 @@ export function createManifest(target) {
     background: { scripts: ['background.js'], type: 'module' },
     browser_specific_settings: {
       gecko: {
-        id: 'sealmark@local.extension',
+        id: 'sealmark@brownieexiaoo.github.io',
         strict_min_version: '115.0',
         data_collection_permissions: { required: ['none'] },
       },
