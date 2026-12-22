@@ -1,0 +1,47 @@
+{
+  "name": "sealmark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Encrypted local bookmark vault for Chrome and Firefox/Zen - passwordless public-key drop-in, master-password unlock",
+  "license": "MIT",
+  "author": "brownieexiaoo",
+  "homepage": "https://github.com/brownieexiaoo/sealmark#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brownieexiaoo/sealmark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brownieexiaoo/sealmark/issues"
+  },
+  "keywords": [
+    "browser-extension",
+    "bookmarks",
+    "encryption",
+    "web-crypto",
+    "chrome-extension",
+    "firefox-extension",
+    "zen-browser",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "package": "node scripts/build.mjs && node scripts/pack.mjs",
+    "package:chrome": "node scripts/build.mjs chrome && node scripts/pack.mjs chrome",
+    "package:firefox": "node scripts/build.mjs firefox && node scripts/pack.mjs firefox",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0",
+    "@types/node": "^22.10.0"
+  }
+}

@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify release tag
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            printf 'Release tag %s does not match package.json version; expected %s.\n' "$GITHUB_REF_NAME" "$expected" >&2
+            exit 1
+          fi
+      - run: pnpm check
+      - run: pnpm package
+      - name: Verify archives
+        run: |
+          unzip -t dist/sealmark-chrome-v*.zip
+          unzip -t dist/sealmark-firefox-v*.xpi
+      - name: Generate checksums
+        run: cd dist && sha256sum sealmark-chrome-v*.zip sealmark-firefox-v*.xpi > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/sealmark-chrome-v*.zip
+            dist/sealmark-firefox-v*.xpi
+            dist/SHA256SUMS.txt
